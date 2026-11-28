@@ -2,7 +2,7 @@
 
 > 由 wf-maker 生成，请勿手改；要改就改 `sources.json` 后重跑 `wf.py env`。
 
-更新时间：2026-11-25
+更新时间：2026-11-29
 
 ## 技能依赖
 
@@ -12,10 +12,20 @@
 | data-visualization | — | 引用 | 本机目录 | 随本机技能目录同步（无上游仓库） |
 | documents | — | 只写步骤 | 插件 documents | 安装插件 documents |
 | learning-material-design | 1.1.0 | 引用 | 本机目录 | 随本机技能目录同步（无上游仓库） |
+| oil-slide | 0.10.0 | 引用 | GitHub oil-oil/oil-slide › oil-slide | npx skills add oil-oil/oil-slide --skill oil-slide |
 | oil-tone | — | 引用 | GitHub oil-oil/oil-tone › skills/oil-tone | npx skills add oil-oil/oil-tone --skill oil-tone |
 | pdf | — | 只写步骤 | 插件 pdf | 安装插件 pdf |
 | public-document-layout-master | — | 引用 | 本机目录 | 随本机技能目录同步（无上游仓库） |
 | vibehub | — | 引用 | GitHub oil-oil/vibe-hub-skill › skills/vibehub | npx skills add oil-oil/vibe-hub-skill --skill vibehub |
+
+## 系统依赖
+
+| 依赖 | 用途 | 安装 / 检查 |
+| --- | --- | --- |
+| LibreOffice | PPTX 逐页渲染与 HTML/PPTX 双端视觉核验 | 安装：winget install --id TheDocumentFoundation.LibreOffice -e；检查：py -3 scripts/check_ppt_env.py --json |
+| Python PPT 依赖 | Pillow、python-pptx、Playwright；图片处理、坐标量测、PPTX 编译与核验 | 安装：py -3 -m pip install pillow python-pptx playwright；检查：py -3 scripts/check_ppt_env.py --json |
+| Playwright Chromium | HTML 幻灯片截图与浏览器核验 | 安装：py -3 -m playwright install chromium；检查：py -3 -m playwright install --dry-run chromium |
+| Node.js 22+ | oil-slide 随附生图 CLI（可选） | 安装：winget install OpenJS.NodeJS.LTS；检查：node -v |
 
 ## 自定义配置
 

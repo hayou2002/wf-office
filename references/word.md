@@ -87,7 +87,7 @@ py -3 scripts/render_chart.py --spec chart.json --out chart.png --html chart.htm
 py -3 scripts/insert_chart.py --docx report.docx --image chart.png --output report-with-chart.docx --caption "图 1 2026 年各渠道收入" --alt "柱状图：2026 年各渠道收入，数据来源为财务月报"
 ```
 
-需要复杂统计图、交互图或出版级图形时，先用 `create-viz` 生成并检查；Word 只接收最终 PNG。不要把可编辑数据图硬截成低分辨率图片后声称可编辑；Excel/PPT 后续再走原生图表。
+需要复杂统计图、交互图或出版级图形时，先用 `create-viz` 生成并检查；Word 只接收最终 PNG。不要把可编辑数据图硬截成低分辨率图片后声称可编辑；Excel 用 `spreadsheets` 原生图表，PPT 用 `oil-slide` 的 HTML/SVG 或 PPTX 原生形状。
 
 ## 7. 最终检查
 

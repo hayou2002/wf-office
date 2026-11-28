@@ -2,9 +2,9 @@
 
 ![办公文档工作流：内容、图表、排版与渲染验收](assets/readme/hero.svg)
 
-办公文档工作流，当前优先做 Word。
+办公文档工作流，Word 与 PPT 双主线。
 
-它不是“Word 模板库”，而是一条可验收的流程：先确认读者和交付物，再组织内容、做图表、排版、渲染和校对。已有文档默认输出副本，不覆盖原稿。
+它不是“Word 模板库”，而是一条可验收的流程：先确认读者和交付物，再组织内容、做图表、排版、渲染和校对。PPT 由 `oil-slide` 驱动，先出整套设计稿，确认后还原成可编辑 HTML，需要时导出原生 `.pptx`。已有文档默认输出副本，不覆盖原稿。
 
 ## 适合
 
@@ -15,6 +15,10 @@
 - 把讲义、培训材料、教程或知识库文章做成有学习效果的材料。
 - 用代码生成图表并插入 Word。
 - 给长文补目录、页码、题注、交叉引用和最终 PDF。
+- 制作汇报、答辩、教学课件、发布会、技术分享或口播视频配套幻灯片。
+- 翻新已有 PPT，或把品牌资料、旧 PPT 和真实截图重新设计成一套演示。
+- 制作 3:4 小红书图文、9:16 竖屏或 1:1 方形图文卡片。
+- 把演示交付成可编辑 HTML、原生 `.pptx` 或整套图片。
 
 ## 不适合
 
@@ -41,6 +45,15 @@
 学习材料：
 通用培训走本流程 + learning-material-design；
 备考走 wf-study + learning-material-design，按需调用本流程做文件
+
+新建 PPT：
+PPT 契约 → 调研与大纲 → 2–3 个画风方向 → 整套设计稿 → 确认交付方式 → HTML/PPTX → 双端核验
+
+翻新旧 PPT：
+原稿备份 → extract_pptx 拆解 → 保留可用实图与事实 → 重新设计 → 核验
+
+3:4 / 9:16 / 1:1 图文：
+契约 → 大纲与设计稿 → 默认只要图片；需要改字再还原
 ```
 
 ## 关键文件
@@ -51,6 +64,7 @@
 - `references/learning-materials.md`：学习材料入口；需要深做时读 `learning-material-design`。
 - `references/note-organization.md`：知识笔记整理、云端写入与回读。
 - `references/word.md`：Word 新建、修订、排版和验收。
+- `references/ppt.md`：PPT 任务判断、契约、停点、HTML/PPTX 和验收。
 - `references/charts.md`：图表选型、JSON 规格、代码生成和插入。
 - `references/acceptance.md`：交付前最小质量线。
 
@@ -65,16 +79,25 @@ py -3 scripts/insert_chart.py --docx report.docx --image chart.png --output repo
 
 核心依赖、插件和本机技能见 `references/environment.md`。Word 的最终渲染门禁由 `documents` 提供；图表截图使用本机 Playwright。
 
+PPT 需要 `oil-slide`（`npx skills add oil-oil/oil-slide`），以及 Python 3.10+、`Pillow`、`python-pptx`、Playwright + Chromium；使用随附生图脚本时还需要 Node.js 22+。PPTX 视觉核验优先 LibreOffice（`soffice`），没有时只能做结构检查并标注“视觉核验未完成”。开工前可运行 `py -3 scripts/check_ppt_env.py --json`，命令和故障处理见 `references/ppt.md`。
+
 思源写入使用 `scripts/siyuan_note.py`；它需要本机思源运行，端口和访问码从思源配置或环境变量读取，脚本不会打印访问码。笔记结构检查使用 `scripts/note_check.py`。
 
 ## Oil 能力边界
 
-Oil 的 CLI 是 `npx github:oil-oil/oil-cli`，用于发现、安装和更新 Oil 商店技能；当前商店列表只有 Oil UI / Oil UI Pro，没有 Word、Office 或图表专门技能。本工作流使用的 Oil 能力是 `oil-tone`（文风）和 `vibehub`（术语提示），不把 Oil UI 误当办公文档能力。
+Oil 的 CLI 是 `npx github:oil-oil/oil-cli`，用于发现、安装和更新 Oil 商店技能。本工作流使用的 Oil 能力是 `oil-slide`（PPT 主引擎）、`oil-tone`（文风）和 `vibehub`（术语提示），不把 Oil UI 误当办公文档能力。
+
+`oil-slide` 的安装：
+
+```bash
+npx skills add oil-oil/oil-slide
+```
 
 ## 安装与许可
 
 ```bash
 npx skills add hayou2002/wf-office
+npx skills add oil-oil/oil-slide
 ```
 
 [MIT](LICENSE)

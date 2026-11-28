@@ -1,6 +1,6 @@
 # 学习材料入口
 
-当 Word 的内容不是普通报告，而是讲义、培训手册、教程、知识库文章或自学材料时，先读 `learning-material-design`。这里只保留办公交付时最常用的检查卡。
+当 Word 或 PPT 的内容不是普通报告，而是讲义、培训手册、教程、知识库文章、教学课件或自学材料时，先读 `learning-material-design`。这里只保留办公交付时最常用的检查卡。
 
 ## 先判断
 
@@ -30,6 +30,7 @@
 | 学什么、何时学、进度、错题记录 | `wf-study` |
 | 学习目标、内容精加工、例子/练习/反馈、教学性排版 | `learning-material-design` |
 | Word 文件、图表插入、目录/页码、渲染验收 | `wf-office` |
+| PPT 课件、页面节奏、视觉方向和 PPTX 交付 | `oil-slide` |
 | 语言自然度 | `oil-tone` |
 | 数据图表 | `create-viz` / `data-visualization` |
 

@@ -1,10 +1,36 @@
 {
   "workflow": "wf-office",
   "title": "办公文档工作流",
-  "route": "办公文档、Word、DOCX、报告、纪要、方案、正式文件、讲义、培训材料、知识库文章、排版、校对、文档修订、文档图表",
+  "route": "办公文档、Word、DOCX、PPT、PPTX、幻灯片、演示文稿、课件、汇报演示、报告、纪要、方案、正式文件、讲义、培训材料、知识库文章、排版、校对、文档修订、图表、3:4 图文",
   "status": "active",
   "created": "2026-11-25",
-  "updated": "2026-11-25",
+  "updated": "2026-11-29",
+  "system": [
+    {
+      "name": "LibreOffice",
+      "purpose": "PPTX 逐页渲染与 HTML/PPTX 双端视觉核验",
+      "install": "winget install --id TheDocumentFoundation.LibreOffice -e",
+      "check": "py -3 scripts/check_ppt_env.py --json"
+    },
+    {
+      "name": "Python PPT 依赖",
+      "purpose": "Pillow、python-pptx、Playwright；图片处理、坐标量测、PPTX 编译与核验",
+      "install": "py -3 -m pip install pillow python-pptx playwright",
+      "check": "py -3 scripts/check_ppt_env.py --json"
+    },
+    {
+      "name": "Playwright Chromium",
+      "purpose": "HTML 幻灯片截图与浏览器核验",
+      "install": "py -3 -m playwright install chromium",
+      "check": "py -3 -m playwright install --dry-run chromium"
+    },
+    {
+      "name": "Node.js 22+",
+      "purpose": "oil-slide 随附生图 CLI（可选）",
+      "install": "winget install OpenJS.NodeJS.LTS",
+      "check": "node -v"
+    }
+  ],
   "sources": [
     {
       "name": "create-viz",
@@ -69,6 +95,44 @@
         "references/evidence-sources.md": "sha256:f09a79b5711e76bb0e90e3fa108098babd02867ef6a820b1a5752f781fe88c0a",
         "references/layout-and-accessibility.md": "sha256:8e7e0aa3d3ecb3bba3c6d1be8874fda58f2b5e4b73d7c76b3ee37cb957e8e87f",
         "SKILL.md": "sha256:1a594efdec1ec02f2ca3c952ea9bb04eece3c71d330c82fb72720aa677014f78"
+      }
+    },
+    {
+      "name": "oil-slide",
+      "mode": "reference",
+      "source": {
+        "kind": "github",
+        "repo": "oil-oil/oil-slide",
+        "subpath": "oil-slide",
+        "commit": "2de6ba2a374c95a6535aad2f98735753b144ab5a",
+        "label": "共享技能目录",
+        "root": "shared",
+        "rel": "oil-slide"
+      },
+      "recorded": "2026-11-29",
+      "uses": "阶段 3-6：PPT 调研、大纲与画风方向、整套设计稿、可编辑 HTML 与原生 PPTX 交付",
+      "digest": "sha256:7c90e97543e60935d56cbe4f492b148c196035a08c437657c8929c94f13d56cb",
+      "files": {
+        "LICENSE": "sha256:db6e1632550528eedd5847953265aca608b9e6d2ae9a7e356d123d2b2cf486fd",
+        "README.md": "sha256:329fe1bd97281d8786b3a7c755207a6e9dd46572a3250b2891849b1f99869fc3",
+        "references/art-directions.md": "sha256:e70d966de5c75b768d85743c614b3b4d91b20fa48223e92656987a9f06093f82",
+        "references/brand-and-canvas.md": "sha256:bf199f837d4d1195657d17c4e5fa6bef576e8d5c6bec97deb8a6da0d44ca2685",
+        "references/design-baseline.txt": "sha256:4b0b602473c248a2a6265c066a8a064a1e32a604cb53acc6fd2086367c2c305c",
+        "references/prompt-compiler.md": "sha256:e9ebb35f77f675e388318a4326535710511e6696b05cd5044c30fa36654a7485",
+        "references/restore-and-pptx.md": "sha256:0e636cafb22f5cbe6f78dec0f26bc83de7422510247164c367c2f02aea5a6ead",
+        "scripts/asset_sheet.py": "sha256:77d306a01ab1b71a2470789e01bd11b1787f9aec1cb2ab6102c7f93a0f06b029",
+        "scripts/brand_ref.py": "sha256:840218b144570b7a05c4dab3700efdc1fc58dedd8eae3aa2b578223b2a2d3178",
+        "scripts/crop_asset.py": "sha256:bd5f25ef04111009b6a2e1eefbf7e68ea7c5fa458b4e9e9f426a5c315d803906",
+        "scripts/deck_shell.py": "sha256:c6875b40c40d0c055673d6d475cd75519f81ba34f427c1b26978dfde728189dc",
+        "scripts/export_images.py": "sha256:750850e4d9c42a0fa7b2687ad7479686d0054529d8a3363b04ed09bbe281460e",
+        "scripts/extract_pptx.py": "sha256:a4b4c68a29780864d9b3c6ae6998510717d0c59bf5db4a5c99d4913e4ae7c9c9",
+        "scripts/html_to_pptx.py": "sha256:8b9903b62b808b807da24f6aa172c7ae8174ed6f9df47c8f574d9feb42b3c90c",
+        "scripts/measure_slide_layout.py": "sha256:41b58ea73951bcb0f4680d5799c81faad011d98f09cbefd5ba77b3b1e733f956",
+        "scripts/oiloil-image.mjs": "sha256:ac5ad04c40ebfbfb53ca64f6d6983f9bd32724fb5a79d48c5e19ba510df3d6c4",
+        "scripts/prepare_plate.py": "sha256:6bbbd49bec8b7ebe46727d378546bee6ab1312caf5f35e98313681d22401ddd7",
+        "scripts/render_gradient.py": "sha256:c589b4a1590effde43a565bc042e8c0a73e0e028958aa722241c58f147875361",
+        "scripts/verify_deck.py": "sha256:ec61f8e09096a0b4d477c86723d9591b3cc4045ea334c0d391a59ef8da3c1cdd",
+        "SKILL.md": "sha256:fe2b4a84e841399a5490341875ee089f2d89093f200a7a0297ec75b1e6da5b17"
       }
     },
     {
@@ -152,5 +216,5 @@
       }
     }
   ],
-  "env_digest": "98e20ca45ea00246834b4aaf253cfd854f3f03d4e18adcbc383e1382c43eb7a9"
+  "env_digest": "a685d0cf728959f70b72c9721f3c0ee5a9b085316b5b8759f83daebecad88265"
 }

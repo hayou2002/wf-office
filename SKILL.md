@@ -1,13 +1,13 @@
 ---
 name: wf-office
-description: "办公文档工作流，当前优先做 Word：写报告、会议纪要、方案、说明书、正式文件、知识笔记和已有文档修订；把材料组织成文、排版、校对，并用代码生成图表插入文档。触发场景：Word、DOCX、报告、纪要、方案、说明书、公文、笔记整理、排版、校对、文档修订、给文档配图表。学习材料调用 learning-material-design；不用于纯界面设计、代码开发或学习过程管理。"
+description: "办公文档工作流，覆盖 Word 与 PPT：写报告、会议纪要、方案、说明书、正式文件、知识笔记和已有文档修订；制作汇报、课件、发布会、技术分享等演示文稿，支持 16:9 PPTX、3:4 图文卡片、旧 PPT 翻新与可编辑 HTML。触发场景：Word、DOCX、PPT、PPTX、幻灯片、演示文稿、课件、汇报、报告、纪要、方案、说明书、公文、笔记整理、排版、校对、文档修订、图表、3:4 图文。Word/一般文档走文档契约与渲染验收，PPT 以 oil-slide 为主；学习材料调用 learning-material-design；不用于纯界面设计、代码开发或学习过程管理。"
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # 办公文档工作流
 
-把“写什么、怎么组织、怎么排、怎么验”串成一条可交付的办公文档流程。当前第一优先级是 Word；PDF、PPT、Excel 和在线协作文档沿用同一套文档契约与验收方法，后续再扩。
+把“写什么、怎么组织、怎么排、怎么验”串成一条可交付的办公文档流程。Word 与 PPT 是两条主交付线：Word 负责报告、纪要、方案和正式文件；PPT 由 `oil-slide` 驱动，先出整套设计稿，确认后还原成可编辑 HTML，需要时导出原生 `.pptx`。PDF、Excel 和在线协作文档沿用同一套文档契约与验收方法。
 
 这里负责办公交付物及通用文件生产。网页、App、品牌视觉交给 `wf-design`；学科学习计划、教材定位、题目讲解和错题记录交给 `wf-study`。
 
@@ -21,6 +21,10 @@ metadata:
 - 把文章、对话或资料整理成能读、能查的知识笔记，写入本地或明确的云端目标。
 - 把专家内容整理成学习材料、培训材料或知识库文章。
 - 给 Word 插入数据图表、流程图或解释图。
+- 制作汇报、答辩、教学课件、发布会、技术分享或口播视频配套幻灯片。
+- 翻新已有 PPT，或把品牌资料、旧 PPT 和真实截图重新设计成一套演示。
+- 制作 3:4 小红书图文、9:16 竖屏或 1:1 方形图文卡片。
+- 把演示交付成可编辑 HTML、原生 `.pptx` 或整套图片。
 - 长文需要目录、页码、标题层级、题注、交叉引用和渲染验收。
 - 需要把 Word 交付成 PDF，或对 PDF 版式做最后检查。
 
@@ -38,6 +42,8 @@ metadata:
 | 快改 | 只改错字、一个段落或一个明确字段 | 读原文 → 局部修改 → 回读受影响页面 |
 | 标准文档 | 一份报告、纪要、方案或说明，篇幅中等 | 文档契约 → 结构 → 样章 → 制作 → 渲染验收 |
 | 长文或正式文件 | 多章节、多人材料、公文或需要目录/题注/交叉引用 | 上述路径 + 章节地图 → 分片制作 → 逐片审查 → 全文集成 |
+| PPT 演示 | 新建汇报、课件、发布会、技术分享或翻新旧 PPT | PPT 契约 → 调研/大纲 → 画风方向 → 整套设计稿 → HTML/PPTX → 双端核验 |
+| PPT 图文 | 3:4、9:16、1:1 社交图文 | 契约 → 大纲/设计稿 → 默认只要图片；需要改字再还原 |
 | 批量或在线 | 多文件转换、批量排版、云文档协作 | 先做样本和 dry-run → 再批量执行 → 回读核对 |
 
 已有模板或单位规范优先沿用，不另行发明一套版式。没有明确规范时，才使用本工作流的默认排版规则。
@@ -46,19 +52,20 @@ metadata:
 
 | 阶段 | 做什么 | 用哪个技能 | 产出 |
 | --- | --- | --- | --- |
-| 1 | 判断任务、产物、范围和风险 | `vibehub` 澄清术语；必要时 `oil-explore` 只读盘点 | 一句话任务判断与执行路径 |
-| 2 | 写文档契约 | `oil-tone` | 读者、目的、结论、证据、格式、验收 |
-| 3 | 设计内容与图表 | `learning-material-design`（学习材料）；`create-viz`、`data-visualization`；正式公文按需用 `public-document-layout-master` | 章节/页面结构、证据表、图表计划 |
-| 4 | 做关键样章或样页 | `documents`；图表用本地图表脚本 | 可检查的一段正文或一张图 |
-| 5 | 分片制作 | `documents`、`oil-tone`、`public-document-layout-master`、图表脚本 | Word 章节、图表、表格和必要附件 |
-| 6 | 分片审查 | `documents` 渲染、`pdf`、内容与格式检查 | 问题清单、修订后的切片 |
-| 7 | 集成验收与交付 | `documents`、`pdf`；必要时 `oil-tone` 终读 | 最终 DOCX/PDF、变更说明、未验证项 |
+| 1 | 判断任务 | `vibehub`；必要时 `oil-explore` | 任务判断与路径 |
+| 2 | 写文档契约 | `oil-tone` | 契约 |
+| 3 | 内容、图表与 PPT 方向 | `learning-material-design`、图表、`oil-slide`、`public-document-layout-master` | 章节/页面与方向 |
+| 4 | 样章或设计稿 | `documents`、图表脚本、`oil-slide` | 样章、设计稿 |
+| 5 | 分片制作 | `documents`、`oil-tone`、`oil-slide` | Word/PPT 产物 |
+| 6 | 分片审查 | `documents`、`pdf`、`oil-slide` | 问题清单、核验 |
+| 7 | 集成交付 | `documents`、`pdf`、`oil-slide` | 最终文件 |
 
-阶段 4 是停点：长文先确认一段样章，正式文件先确认一页版式和标题层级；不要等全文做完才发现方向错误。
+阶段 4 是停点：长文先确认一段样章，正式文件先确认一页版式和标题层级；PPT 先确认大纲与 2–3 个画风方向，再确认整套设计稿；不要等全文或整套做完才发现方向错误。
 
 ## 学习材料交接
 
 - 通用培训、教程或知识库文章：本工作流负责成文和文件生产，调用 `learning-material-design` 负责教学结构、练习与反馈。
+- 教学课件：`learning-material-design` 负责学习目标、例子、练习和反馈；`oil-slide` 负责幻灯片视觉、页面节奏和 PPTX 交付。
 - 备考材料：`wf-study` 负责教材范围、页码、题目、错因和学习反馈，调用同一 Skill 精加工；沿用项目现有生成器和材料规格，不强制绕行本工作流。
 - 只有排版、图表或文件格式需要帮助时，才从 `wf-study` 转入本工作流；完成后返回原学习流程落账。
 - 学习科学规则只在 `learning-material-design` 维护。本工作流保留读者、结论、证据和交付标准，不复制教学原理。
@@ -75,6 +82,10 @@ metadata:
 | 修改已有文件或只改格式 | 保留原稿 → 限定范围 → 局部修改 → 渲染对比 |
 | 资料成文或笔记 | 来源与目标 → 结构 → 成文 → 回读 |
 | 图表或 PDF | 数据/版式确认 → 生成 → 最终页面检查 |
+| 新建 PPT | PPT 契约 → 调研与大纲 → 2–3 个画风方向 → 整套设计稿 → 确认交付方式 → HTML/PPTX → 双端核验 |
+| 翻新旧 PPT | 原稿备份 → `extract_pptx.py` 拆解 → 保留可用实图与事实 → 重新设计 → 核验 |
+| 模板内少量修改 | `presentations`，不做整份重做 |
+| 3:4 / 9:16 / 1:1 图文 | 契约 → 大纲与设计稿 → 默认只要图片；需要改字再还原 |
 | 学习材料或在线协作 | 按下方交接说明选择能力，不重复完整流程 |
 
 校对、云端编辑和各任务详细停点见 [playbook](references/playbook.md)。
@@ -91,17 +102,35 @@ Word 的详细步骤、模板规则、红头/公文边界和常见故障见 [wor
 - 目录、页码、题注、交叉引用和表格跨页表头必须能在最终文件中回读。
 - 交付前必须渲染页面并检查，不把“文本读起来没问题”当作版式验收。
 
+## PPT 专项
+
+PPT 默认走 `oil-slide`，不在本工作流里另造一套幻灯片模板。详细交接、命令、故障和验收见 [ppt.md](references/ppt.md)。
+
+核心要求：
+
+- 开工前先跑 `scripts/check_ppt_env.py --json`，确认 `oil-slide`、Python 依赖、Node 和渲染器状态。
+- 先问场合、受众、时长、页数、画幅和交付方式；宽泛需求先给大纲和 2–3 个真正不同的画风方向，不直接批量出图。
+- 涉及真实品牌、产品、公司、人物时，先做品牌调研和素材采集；封面必须带真实品牌资产，不能凭空编造风格。
+- 默认两段式：先交付整套设计稿和 2×2 总览，确认后再还原 HTML；需要 PowerPoint 时才编译 `.pptx`。
+- 每页文字必须是真文字，图表和形状尽量原生；整页截图不算可编辑 PPT。
+- PPTX 必须跑 `verify_deck.py` 双端核验；`verification_ok` 为 false 时不算完成；没有 LibreOffice 时只能算结构核验并明确标注。
+- 已有 `.pptx` 先拆解文字、表格、备注和嵌入图；原稿不覆盖。只做复杂母版的小修时，改用 `presentations`，不要用 `oil-slide` 硬重做。
+- 3:4 / 9:16 / 1:1 图文默认只要图片；需要改字时才走 HTML 还原。
+
 ## 图表专项
 
 图表不是装饰，也不是先画图再找数据。先确定关系，再选图，再让代码生成，最后插入并回读。
 
 图表规则、JSON 规格和插入命令见 [charts.md](references/charts.md)。本工作流自带 `scripts/render_chart.py` 和 `scripts/insert_chart.py`；需要更复杂的统计图时，参考 `create-viz` 生成，再用插入脚本交付。
 
+Word 图表以高分辨率 PNG 为主；PPT 不默认把统计图截成图片。PPT 的图表先确定关系和数据，再在 `oil-slide` 的还原阶段用原生 HTML/CSS/SVG 或 PPTX 原生形状实现；只有必须保留的真实截图或复杂统计图才用 PNG。
+
 ## 审查节奏
 
 - 短文：初稿后一次，交付前一次。
 - 超过 5 页的长文：大纲、样章、每章、最终各一次。
 - 正式文件：内容、事实、格式、页码和附件分别检查；不把一次总审代替分项验收。
+- PPT：大纲/画风方向、整套设计稿、HTML、PPTX 双端各一次；PPTX 未通过 `verification_ok` 不算完成。
 - 图表：数据、选型、标签/单位、插入位置、渲染结果分别检查。
 - 高风险文档：执行者自审后，再由独立审查者或用户复核；自报完成不等于主控验收。
 
@@ -119,29 +148,40 @@ Word 的详细步骤、模板规则、红头/公文边界和常见故障见 [wor
 下一步：做一段样章或一张样图
 ```
 
-使用子 Agent 时，列出任务、目的、Agent、实际模型、状态和负责产物；拿不到模型或进度证据就写“未核实”。是否派 Agent 按 `wf-agent-team` 的授权规则执行，本工作流不强制小队模式。
+只有用户明确点名 `wf-agent-team`、小队模式或子 Agent 时才进入组队规划；本流程不主动提议、评估或派遣。启用后列出任务、目的、Agent、实际模型、状态和负责产物；拿不到证据就写“未核实”。
 
 术语提示用 `vibehub`：专业词 + 一句人话 + 对当前任务的影响；每阶段最多 3 个，有真实词条才附链接。
 
 ## 技能边界
 
+**文档与内容**
+
 | 任务 | 主用能力 | 边界 |
 | --- | --- | --- |
-| Word 创建、编辑、批注、渲染 | `documents` | 负责 DOCX 的事实来源和渲染验收 |
-| 中文正式公文/政务材料 | `public-document-layout-master` | 只在明确正式公文场景启用；不把普通报告强行套成公文 |
-| 文档文风与可读性 | `oil-tone` | 负责表达，不改事实、数字和引用 |
-| 学习材料、培训材料、知识库文章 | `learning-material-design` | 负责学习目标、认知负荷、例子/练习/反馈、教学性排版；不替代 `wf-study` 的学习管理 |
-| 数据图表 | `create-viz`、`data-visualization`、本地图表脚本 | 静态 Word 图优先 PNG；Excel/PPT 后续用原生可编辑图表 |
-| PDF 交付 | `pdf` | 只在需要 PDF 或 PDF 版式检查时启用 |
-| 视觉方向、界面与品牌 | `wf-design` | 不在本工作流内重做 UI/品牌设计 |
-| 学科学习内容 | `wf-study` | 本工作流只在被调用时负责额外排版、图表和文件验收 |
-| 代码实现 | `wf-vibecode` | 不在本工作流内改产品代码 |
+| Word 创建、编辑、渲染 | `documents` | DOCX 事实来源与渲染验收 |
+| 中文正式公文 | `public-document-layout-master` | 只在正式公文场景启用 |
+| 文档文风 | `oil-tone` | 不改事实、数字和引用 |
+| 学习材料 | `learning-material-design` | 学习目标、练习与反馈；不替代 `wf-study` |
+| 数据图表 | `create-viz`、`data-visualization`、本地脚本 | Word 图 PNG；PPT 图原生 |
+| PDF 交付 | `pdf` | 只在需要 PDF 时启用 |
+
+**PPT 与协作**
+
+| 任务 | 主用能力 | 边界 |
+| --- | --- | --- |
+| PPT 创建、翻新、HTML/PPTX | `oil-slide` | PPT 主引擎；不做复杂母版小修 |
+| 复杂母版/模板小修、Spaces | `presentations` | 只做模板绑定或少量编辑 |
+| 已有 HTML 演示 | `oil-ppt` | 仅明确点名或续做 |
+| 视觉/界面/品牌 | `wf-design` | 不在本工作流重做 |
+| 学科学习内容 | `wf-study` | 本工作流只做额外排版与验收 |
+| 代码实现 | `wf-vibecode` | 不改产品代码 |
 
 ## 文件与 Git 边界
 
 - 源材料、草稿和中间稿放项目的 `work/`；最终交付物放 `outputs/`。
 - 一个共享文件只有一个写入负责人；多 Agent 并行时使用独立分支或工作区。
-- 不覆盖原始 Word；输出文件名带版本或“修订”标识，变更说明与源文件放在一起。
+- 不覆盖原始 Word/PPT；输出文件名带版本或“修订”标识，变更说明与源文件放在一起。
+- PPT 项目按 `oil-slide` 的目录约定放在 `work/<deck>/`（`assets/`、`prompts/`、`fragments/`、`web/`、`dist/`、`verify/`）；最终 `.pptx`、HTML、图片放 `outputs/`。
 - 可复用的模板、脚本和 Markdown 源稿可以进 Git；大体积临时渲染图、缓存和导出的中间件不默认提交。
 - 交付前核对当前文件实际内容、页面渲染和最终路径，不靠口头汇总。
 
@@ -149,7 +189,7 @@ Word 的详细步骤、模板规则、红头/公文边界和常见故障见 [wor
 
 - 执行与内容：[playbook](references/playbook.md)、[content-design](references/content-design.md)。
 - 笔记与学习：[笔记整理](references/note-organization.md)、[learning-materials](references/learning-materials.md)。
-- 文件与图表：[word](references/word.md)、[charts](references/charts.md)。
+- 文件与图表：[word](references/word.md)、[ppt](references/ppt.md)、[charts](references/charts.md)。
 - 验收：[acceptance](references/acceptance.md)。
 - 经验：[habits](references/habits.md)。
 - 依赖：[environment](references/environment.md)。

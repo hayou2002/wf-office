@@ -74,10 +74,12 @@ py -3 scripts/insert_chart.py --docx report.docx --image chart.png --output repo
 | Word | 高分辨率 PNG，配题注和替代文本 |
 | PDF | 直接从最终 Word/HTML 渲染；图保持同一份数据 |
 | Excel | 后续用 `spreadsheets` 创建原生可编辑图表 |
-| PowerPoint | 后续用 `presentations` 创建原生图表；HTML 演示用 `oil-ppt` |
+| PowerPoint | `oil-slide`：还原阶段用原生 HTML/CSS/SVG，编译成 PPTX 原生形状；模板内小修才用 `presentations` |
 | 在线智能表格/文档 | 后续用 `kdocs` 的图表接口；必须回读数值 |
 
 Word 图表不是“越可编辑越好”，而是“最终交付稳定、数据可追溯”。需要编辑数据时，同时保存 CSV/JSON 源文件和生成脚本，不把 PNG 当作唯一源。
+
+PPT 不默认把统计图截成 PNG。先确定关系和数据，再在 `oil-slide` 的还原阶段用原生 HTML/CSS/SVG 或 PPTX 原生形状实现；只有必须保留的真实截图或复杂统计图才用高分辨率 PNG。整页截图不算可编辑图表。
 
 ## 6. 图表验收
 
