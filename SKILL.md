@@ -2,7 +2,7 @@
 name: wf-office
 description: "办公文档工作流，覆盖 Word 与 PPT：写报告、会议纪要、方案、说明书、正式文件、知识笔记和已有文档修订；制作汇报、课件、发布会、技术分享等演示文稿，支持 16:9 PPTX、3:4 图文卡片、旧 PPT 翻新与可编辑 HTML。触发场景：Word、DOCX、PPT、PPTX、幻灯片、演示文稿、课件、汇报、报告、纪要、方案、说明书、公文、笔记整理、排版、校对、文档修订、图表、3:4 图文。Word/一般文档走文档契约与渲染验收，PPT 以 oil-slide 为主；学习材料调用 learning-material-design；不用于纯界面设计、代码开发或学习过程管理。"
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # 办公文档工作流
@@ -171,7 +171,7 @@ Word 图表以高分辨率 PNG 为主；PPT 不默认把统计图截成图片。
 | --- | --- | --- |
 | PPT 创建、翻新、HTML/PPTX | `oil-slide` | PPT 主引擎；不做复杂母版小修 |
 | 复杂母版/模板小修、Spaces | `presentations` | 只做模板绑定或少量编辑 |
-| 已有 HTML 演示 | `oil-ppt` | 仅明确点名或续做 |
+| 已有逐页大纲、要逐页迭代或离线放映的 HTML 演示 | `oil-ppt` | 点名、续做，或需要逐页状态管理与批量验收 |
 | 视觉/界面/品牌 | `wf-design` | 不在本工作流重做 |
 | 学科学习内容 | `wf-study` | 本工作流只做额外排版与验收 |
 | 代码实现 | `wf-vibecode` | 不改产品代码 |

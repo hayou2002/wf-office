@@ -41,8 +41,9 @@ py -3 <wf-office>/scripts/check_ppt_env.py --json
 | 只要 HTML 网页演示 | `oil-slide` 步骤 1–5，`--skip-pptx` | HTML 核验通过即止 |
 | 没有生图环境，只要提示词 | `oil-slide` 仅提示词模式 | 提示词包交付 |
 | 只重绘某一页 | 只重做指定页，重新跑该页与受影响页的核验 | 单页复验 |
+| 已有逐页大纲,要逐页状态管理、批量验收或离线放映 | `oil-ppt`:按 `status` 返回的 `next` 推进,用 starter 选版式逐页生成;需要 PowerPoint 时才 `export-pptx` | 逐页清单、整套预览、导出范围 |
 
-默认只走 `oil-slide`。`oil-ppt` 仅在用户明确点名，或已有 `oil-ppt` 项目需要续做时使用；`presentations` 只用于模板绑定、复杂母版小修、Spaces 或 Google Slides 等明确目标。不要把三条路径并列推荐。
+默认只走 `oil-slide`，由它负责视觉定调和从图还原。`oil-ppt` 走另一条工序:输入是已确认的逐页大纲，需要逐页状态管理、批量验收或离线放映时用;用户点名或已有 `oil-ppt` 项目续做时同样用;`presentations` 只用于模板绑定、复杂母版小修、Spaces 或 Google Slides 等明确目标。不要把三条路径并列推荐。
 
 ## 2. 写 PPT 契约
 
