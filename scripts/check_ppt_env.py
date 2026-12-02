@@ -124,6 +124,10 @@ def main() -> int:
                 print(f"  - {warning}")
         else:
             print("- 全部就绪")
+        if report["ok"]:
+            print("结论：通过（退出码 0：PPT 环境全部就绪）")
+        else:
+            print(f"结论：命中（退出码 1：{len(report['warnings'])} 项需要处理）")
     return 0 if report["ok"] else 1
 
 

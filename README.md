@@ -101,3 +101,10 @@ npx skills add oil-oil/oil-slide
 ```
 
 [MIT](LICENSE)
+
+## 同系列
+
+- [wf-design](https://github.com/hayou2002/wf-design)：网页、界面、交互与视觉设计
+- [wf-study](https://github.com/hayou2002/wf-study)：学习与备考，按页取料
+- [wf-wps-kb](https://github.com/hayou2002/wf-wps-kb)：WPS 个人知识库写入与读取
+- [wf-maker](https://github.com/hayou2002/wf-maker)：把流程做成工作流 Skill
