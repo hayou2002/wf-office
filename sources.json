@@ -4,7 +4,7 @@
   "route": "办公文档、Word、DOCX、PPT、PPTX、幻灯片、演示文稿、课件、汇报演示、报告、纪要、方案、正式文件、讲义、培训材料、知识库文章、排版、校对、文档修订、图表、3:4 图文",
   "status": "active",
   "created": "2026-11-25",
-  "updated": "2026-12-02",
+  "updated": "2026-12-04",
   "system": [
     {
       "name": "LibreOffice",
@@ -41,7 +41,7 @@
         "root": "shared",
         "rel": "create-viz"
       },
-      "recorded": "2026-12-02",
+      "recorded": "2026-12-04",
       "uses": "阶段 3、5：选择图表类型，用 Python/HTML 生成可复现的办公图表",
       "digest": "sha256:51dd954adfe17c32d2747972b2d146afad3defd8fbe9245b0fcba7c34f4817a9",
       "files": {
@@ -57,7 +57,7 @@
         "root": "shared",
         "rel": "data-visualization"
       },
-      "recorded": "2026-12-02",
+      "recorded": "2026-12-04",
       "uses": "阶段 3、6：图表选型、可访问性、颜色与准确性检查（create-viz 的支撑规则）",
       "digest": "sha256:46dd67f1d0e0200bb4f8a1f7eed91dfd98ee61df2ce032bb634935cd9170e238",
       "files": {
@@ -84,14 +84,11 @@
         "root": "shared",
         "rel": "learning-material-design"
       },
-      "recorded": "2026-12-02",
+      "recorded": "2026-12-04",
       "uses": "阶段 3-6：学习材料的内容精加工、练习反馈与教学性呈现要求；文件验收留在本流程",
-      "digest": "sha256:979c887181864fccd1612cb84e15b066ed25bb8b16f8bf24a735d647848107f3",
+      "digest": "sha256:5e3a50f923a1c3cdc2a15c0c94b0c23bd9ad34a1223ba9684adf180963e5fc05",
       "files": {
-        ".gitignore": "sha256:13de9c41741a0f623fd6e74934e7372c3a8c6f0544cfe1a71112c85c6edd5405",
         "assets/readme/hero.svg": "sha256:7a8ea946ed92411875a4d662f1bc1a4fd7860faf2bedfe4e7eba5ab894e10979",
-        "LICENSE": "sha256:1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
-        "README.md": "sha256:17f46fff14acd0b2913bf98af1c9c074fcfa88c6a8cb74b232a8f2a3383e2aed",
         "references/audit-checklist.md": "sha256:c67b1db4fa302ae5debbddd2da90f28c6c701ba372d1b300a9fef7c3211531c8",
         "references/content-refinement.md": "sha256:6c0e8f220d4331fd452bf100207ec48a1188a80a068ae8ca7b8986e3e28f288c",
         "references/educational-psychology.md": "sha256:8a6cfc266ec0548c949383a03ffa2026a834746ab2ef891689d942c212881f76",
@@ -104,20 +101,15 @@
       "name": "oil-slide",
       "mode": "reference",
       "source": {
-        "kind": "github",
-        "repo": "oil-oil/oil-slide",
-        "subpath": "oil-slide",
-        "commit": "2de6ba2a374c95a6535aad2f98735753b144ab5a",
-        "label": "共享技能目录",
+        "kind": "local",
+        "label": "本机目录",
         "root": "shared",
         "rel": "oil-slide"
       },
-      "recorded": "2026-12-02",
+      "recorded": "2026-12-04",
       "uses": "阶段 3-6：PPT 调研、大纲与画风方向、整套设计稿、可编辑 HTML 与原生 PPTX 交付",
-      "digest": "sha256:7c90e97543e60935d56cbe4f492b148c196035a08c437657c8929c94f13d56cb",
+      "digest": "sha256:6790d56ebb3f1a339eef3cfc2d58ef9a4137715a3526437e39cfb548d54ccc02",
       "files": {
-        "LICENSE": "sha256:db6e1632550528eedd5847953265aca608b9e6d2ae9a7e356d123d2b2cf486fd",
-        "README.md": "sha256:329fe1bd97281d8786b3a7c755207a6e9dd46572a3250b2891849b1f99869fc3",
         "references/art-directions.md": "sha256:e70d966de5c75b768d85743c614b3b4d91b20fa48223e92656987a9f06093f82",
         "references/brand-and-canvas.md": "sha256:bf199f837d4d1195657d17c4e5fa6bef576e8d5c6bec97deb8a6da0d44ca2685",
         "references/design-baseline.txt": "sha256:4b0b602473c248a2a6265c066a8a064a1e32a604cb53acc6fd2086367c2c305c",
@@ -145,12 +137,12 @@
         "kind": "github",
         "repo": "oil-oil/oil-tone",
         "subpath": "skills/oil-tone",
-        "commit": "39cbf92f76c90b7bb27a5b5d4ed88a1fc5fa31f6",
+        "commit": "ff2edfd4c5858bea83041bb3b23d68bec374ef31",
         "label": "magpie 库",
         "root": "library",
         "rel": "oil-tone"
       },
-      "recorded": "2026-12-02",
+      "recorded": "2026-12-04",
       "uses": "阶段 2-3、6：文档内容写作、改写、润色与读者可读性检查",
       "digest": "sha256:ca2e32887a555776a9f6a950385a75d9bb8ccef9e4d5bc265c831a9d2e5dcb9b",
       "files": {
@@ -179,12 +171,11 @@
         "root": "shared",
         "rel": "public-document-layout-master"
       },
-      "recorded": "2026-12-02",
+      "recorded": "2026-12-04",
       "uses": "阶段 3、5：中文正式公文/政务材料的 DOCX 排版与结构质检；仅在正式公文场景使用",
-      "digest": "sha256:68f2cc2e2199677441eee6e9409ba59b7878c642f813c4195b549336aa5a3a62",
+      "digest": "sha256:e6917d274d45e3a0268ea439551d674e748fbc10e28a15c8ee98ef5439108bec",
       "files": {
         "_meta.json": "sha256:23c7adc5aa456ffc664bf4909db57cf0b9173d17671b951a5dc0e1f6498ec275",
-        "README.md": "sha256:e0cd40a3c7935d4a67ff9b92fcff99cd6ec5e54782b36ab57200f9f587d7a9d3",
         "references/document-types.md": "sha256:b57c662fbec9ae077149401713eb358fbfd1b42ef15a91e664337e04a5e4ab82",
         "references/fault-handbook.md": "sha256:ad4d692e2e80665d3e34bc415760793ef248e231b5d1699c66e4694113f638c6",
         "references/layout-profiles.md": "sha256:e708911f9d11c3b34a900a7ae074e163fb42767efff0faa991e9c1c5c2604de5",
@@ -203,23 +194,23 @@
         "kind": "github",
         "repo": "oil-oil/vibe-hub-skill",
         "subpath": "skills/vibehub",
-        "commit": "aa2f2add8397daae06c55f9ca9d75dc7eee6c08d",
+        "commit": "260e74549ab2d0415d727a2668de61bf730530ae",
         "label": "magpie 库",
         "root": "library",
         "rel": "vibehub"
       },
-      "recorded": "2026-12-02",
-      "uses": "阶段 1-2：把办公需求转成可验收的表达，并给必要术语一句人话",
-      "digest": "sha256:0fd2989d222e89745818d7e51876277be090cbf0f28e9e9e830ed36553494f7f",
+      "recorded": "2026-12-04",
+      "uses": "阶段 1-2：把办公需求转成可验收的表达，并给必要术语一句人话；只采用解析器返回的链接",
+      "digest": "sha256:6828b47e3ecd9a9e201f4605e489850840a723ce68215b22bc0b61c70ce711c5",
       "files": {
         "agents/openai.yaml": "sha256:18d92bcac85cc90093638a6835d79836e18dc398c605df17b8a3bd18d24350ad",
-        "scripts/vibehub.mjs": "sha256:2fa5e50399647f82a8a7837e04669eef22be1922a8d749d56e6e85b36ef5926f",
+        "scripts/vibehub.mjs": "sha256:eaffe5b44b401bbb186e452a4df69fa8781db42dc9cfb40515db976f45fa1203",
         "SKILL.md": "sha256:51587bb757227f9653106d6db10e77bd12740f4d22de604759a957f1bc024e86",
         "vibehub.config.json": "sha256:d1ec9be8d2037ba1400757fdd732fd9e793757cc51ddc59cfd5c1f2de3e50457"
       }
     }
   ],
-  "env_digest": "780660814a63543971c0021e2130bda8d20fe83b8504a56c42ef7c6079349845",
+  "env_digest": "db4b9625d9b8997af2d1cde9b8115fb97586428579f76971c513391c240dbe11",
   "scripts": [
     {
       "name": "note_check",
@@ -274,5 +265,35 @@
       "last_verified": "2026-12-02",
       "contract": "legacy"
     }
-  ]
+  ],
+  "history": [
+    {
+      "date": "2026-12-04",
+      "version": "1.2.3",
+      "reason": "按体量规则拆分 PPT 手册:ppt.md 保留新建与交付并补目录,新增 ppt-cases.md 承接翻新/图文/故障/验收;更新 vibehub 解析器用法并刷新基线;同步 SKILL/README/playbook/content-design 导航"
+    },
+    {
+      "date": "2026-12-04",
+      "version": "1.2.3",
+      "reason": "审阅盖章：PPT 手册拆分与 vibehub 同步后自检:check --strict 与 validate 通过,体量提示清零"
+    },
+    {
+      "date": "2026-12-04",
+      "version": "1.2.3",
+      "reason": "审阅盖章：maker 版本归并为 0.14.6：PPT 手册拆分与 vibehub 同步内容未变"
+    },
+    {
+      "date": "2026-12-04",
+      "version": "0.0.1",
+      "reason": "版本体系统一重置：所有工作流从 0.0.1 起算"
+    },
+    {
+      "date": "2026-12-04",
+      "version": "0.0.1",
+      "reason": "审阅盖章：2026-12-04 版本体系统一重置为 0.0.1；内容审阅沿用本轮结论"
+    }
+  ],
+  "schema": 2,
+  "maker": "0.0.1",
+  "reviewed": "2026-12-04"
 }

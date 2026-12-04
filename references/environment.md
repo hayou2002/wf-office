@@ -2,7 +2,7 @@
 
 > 由 wf-maker 生成，请勿手改；要改就改 `sources.json` 后重跑 `wf.py env`。
 
-更新时间：2026-12-02
+更新时间：2026-12-04
 
 ## 技能依赖
 
@@ -12,7 +12,7 @@
 | data-visualization | — | 引用 | 本机目录 | 随本机技能目录同步（无上游仓库） |
 | documents | — | 只写步骤 | 插件 documents | 安装插件 documents |
 | learning-material-design | 1.1.0 | 引用 | 本机目录 | 随本机技能目录同步（无上游仓库） |
-| oil-slide | 0.10.0 | 引用 | GitHub oil-oil/oil-slide › oil-slide | npx skills add oil-oil/oil-slide --skill oil-slide |
+| oil-slide | 0.10.0 | 引用 | 本机目录 | 随本机技能目录同步（无上游仓库） |
 | oil-tone | — | 引用 | GitHub oil-oil/oil-tone › skills/oil-tone | npx skills add oil-oil/oil-tone --skill oil-tone |
 | pdf | — | 只写步骤 | 插件 pdf | 安装插件 pdf |
 | public-document-layout-master | — | 引用 | 本机目录 | 随本机技能目录同步（无上游仓库） |

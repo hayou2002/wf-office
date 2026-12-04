@@ -1,6 +1,6 @@
 # 办公文档工作流 · 编排手册
 
-这里只写阶段如何交接、何时停、用什么判据。Word 专项规则在 `word.md`，PPT 在 `ppt.md`，内容规则在 `content-design.md`，图表在 `charts.md`，最终质量线在 `acceptance.md`。
+这里只写阶段如何交接、何时停、用什么判据。Word 专项规则在 `word.md`，PPT 在 `ppt.md`，翻新/图文/故障/验收在 `ppt-cases.md`，内容规则在 `content-design.md`，图表在 `charts.md`，最终质量线在 `acceptance.md`。
 
 ## 目录
 
@@ -131,7 +131,7 @@ PPT 默认走 `oil-slide`，先判断任务：
 - 整套设计稿和 2×2 总览确认后，才进入 HTML/PPTX 还原。
 - 用户选择 PPTX 或要求动画时，确认交付范围和核验方式。
 
-详细命令、素材路由和故障处理见 [ppt.md](ppt.md)。
+详细命令和素材路由见 [ppt.md](ppt.md)，故障处理见 [ppt-cases.md](ppt-cases.md)。
 
 ## 4. 做关键样章或样页
 

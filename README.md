@@ -1,5 +1,7 @@
 # wf-office
 
+> 当前版本：`0.0.1`（2026-12-04）
+
 ![办公文档工作流：内容、图表、排版与渲染验收](assets/readme/hero.svg)
 
 办公文档工作流，Word 与 PPT 双主线。
@@ -64,7 +66,7 @@ PPT 契约 → 调研与大纲 → 2–3 个画风方向 → 整套设计稿 →
 - `references/learning-materials.md`：学习材料入口；需要深做时读 `learning-material-design`。
 - `references/note-organization.md`：知识笔记整理、云端写入与回读。
 - `references/word.md`：Word 新建、修订、排版和验收。
-- `references/ppt.md`：PPT 任务判断、契约、停点、HTML/PPTX 和验收。
+- `references/ppt.md`：PPT 任务判断、契约、停点、HTML/PPTX 和交付；`references/ppt-cases.md`：翻新、图文、故障和验收。
 - `references/charts.md`：图表选型、JSON 规格、代码生成和插入。
 - `references/acceptance.md`：交付前最小质量线。
 
@@ -79,7 +81,7 @@ py -3 scripts/insert_chart.py --docx report.docx --image chart.png --output repo
 
 核心依赖、插件和本机技能见 `references/environment.md`。Word 的最终渲染门禁由 `documents` 提供；图表截图使用本机 Playwright。
 
-PPT 需要 `oil-slide`（`npx skills add oil-oil/oil-slide`），以及 Python 3.10+、`Pillow`、`python-pptx`、Playwright + Chromium；使用随附生图脚本时还需要 Node.js 22+。PPTX 视觉核验优先 LibreOffice（`soffice`），没有时只能做结构检查并标注“视觉核验未完成”。开工前可运行 `py -3 scripts/check_ppt_env.py --json`，命令和故障处理见 `references/ppt.md`。
+PPT 需要 `oil-slide`（`npx skills add oil-oil/oil-slide`），以及 Python 3.10+、`Pillow`、`python-pptx`、Playwright + Chromium；使用随附生图脚本时还需要 Node.js 22+。PPTX 视觉核验优先 LibreOffice（`soffice`），没有时只能做结构检查并标注“视觉核验未完成”。开工前可运行 `py -3 scripts/check_ppt_env.py --json`，命令见 `references/ppt.md`，故障处理见 `references/ppt-cases.md`。
 
 思源写入使用 `scripts/siyuan_note.py`；它需要本机思源运行，端口和访问码从思源配置或环境变量读取，脚本不会打印访问码。笔记结构检查使用 `scripts/note_check.py`。
 

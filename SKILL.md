@@ -2,7 +2,7 @@
 name: wf-office
 description: "办公文档工作流，覆盖 Word 与 PPT：写报告、会议纪要、方案、说明书、正式文件、知识笔记和已有文档修订；制作汇报、课件、发布会、技术分享等演示文稿，支持 16:9 PPTX、3:4 图文卡片、旧 PPT 翻新与可编辑 HTML。触发场景：Word、DOCX、PPT、PPTX、幻灯片、演示文稿、课件、汇报、报告、纪要、方案、说明书、公文、笔记整理、排版、校对、文档修订、图表、3:4 图文。Word/一般文档走文档契约与渲染验收，PPT 以 oil-slide 为主；学习材料调用 learning-material-design；不用于纯界面设计、代码开发或学习过程管理。"
 metadata:
-  version: "1.2.2"
+  version: "0.0.1"
 ---
 
 # 办公文档工作流
@@ -61,7 +61,7 @@ metadata:
 
 **Word。** 先读原文结构，再决定改哪一层；不要用空格、空行或手工加粗伪造标题层级。正式文件先确认是否适用 `GB/T 9704-2012`，一般报告不要冒充公文格式。已有文档默认输出新文件，不覆盖原稿；目录、页码、题注、交叉引用和跨页表头必须在最终文件中回读。详细步骤、模板规则和常见故障见 [word.md](references/word.md)。
 
-**PPT。** 默认走 `oil-slide`，不在本工作流里另造模板。开工前跑 `scripts/check_ppt_env.py --json`；先问场合、受众、时长、页数、画幅和交付方式，宽泛需求先给大纲和 2–3 个真正不同的画风方向。涉及真实品牌、产品、公司、人物时先做品牌调研，封面必须带真实品牌资产。默认两段式：整套设计稿和 2×2 总览确认后，再还原 HTML；需要 PowerPoint 时才编译 `.pptx`。PPTX 必须跑 `verify_deck.py` 双端核验，`verification_ok` 为 false 不算完成。旧 `.pptx` 先拆解文字、表格、备注和嵌入图；复杂母版小修改用 `presentations`。详细交接、命令、故障和验收见 [ppt.md](references/ppt.md)。
+**PPT。** 默认走 `oil-slide`，不在本工作流里另造模板。开工前跑 `scripts/check_ppt_env.py --json`；先问场合、受众、时长、页数、画幅和交付方式，宽泛需求先给大纲和 2–3 个真正不同的画风方向。涉及真实品牌、产品、公司、人物时先做品牌调研，封面必须带真实品牌资产。默认两段式：整套设计稿和 2×2 总览确认后，再还原 HTML；需要 PowerPoint 时才编译 `.pptx`。PPTX 必须跑 `verify_deck.py` 双端核验，`verification_ok` 为 false 不算完成。旧 `.pptx` 先拆解文字、表格、备注和嵌入图；复杂母版小修改用 `presentations`。详细交接与命令见 [ppt.md](references/ppt.md)；翻新、3:4/9:16/1:1 图文、故障和验收见 [ppt-cases.md](references/ppt-cases.md)。
 
 **图表。** 先确定关系，再选图，再让代码生成，最后插入并回读。Word 图表以高分辨率 PNG 为主；PPT 不默认把统计图截成图片，优先在还原阶段用原生 HTML/CSS/SVG 或 PPTX 形状实现。规则、JSON 规格和插入命令见 [charts.md](references/charts.md)；本工作流自带 `scripts/render_chart.py` 和 `scripts/insert_chart.py`，复杂统计图可先用 `create-viz` 生成，再交给插入脚本。
 
@@ -86,7 +86,7 @@ metadata:
 
 ## 进度与协作
 
-简单任务只报“当前环节、状态、下一步”。复杂任务按 [playbook](references/playbook.md) 的进度格式报当前阶段、状态、本步目的、本步产物和下一步。只有用户明确点名 `wf-agent-team`、小队模式或子 Agent 时才进入组队规划；本流程不主动提议、不评估、不派遣。术语提示用 `vibehub`，每阶段最多 3 个。
+简单任务只报“当前环节、状态、下一步”。复杂任务按 [playbook](references/playbook.md) 的进度格式报当前阶段、状态、本步目的、本步产物和下一步。只有用户明确点名 `wf-agent-team`、小队模式或子 Agent 时才进入组队规划；本流程不主动提议、不评估、不派遣。术语提示用 `vibehub`：先 `resolve --query "<术语>" --compact`，只采用返回的链接，每阶段最多 1–3 个；没有匹配不硬加。
 
 ## 技能边界
 
@@ -118,7 +118,7 @@ metadata:
 
 - 执行与内容：[playbook](references/playbook.md)、[content-design](references/content-design.md)。
 - 笔记与学习：[笔记整理](references/note-organization.md)、[learning-materials](references/learning-materials.md)。
-- 文件与图表：[word](references/word.md)、[ppt](references/ppt.md)、[charts](references/charts.md)。
+- 文件与图表：[word](references/word.md)、[ppt](references/ppt.md)、[PPT 翻新/图文/故障/验收](references/ppt-cases.md)、[charts](references/charts.md)。
 - 验收：[acceptance](references/acceptance.md)。
 - 经验：[habits](references/habits.md)。
 - 依赖：[environment](references/environment.md)。
