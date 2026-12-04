@@ -1,39 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img" aria-labelledby="hero-title hero-desc">
-  <title id="hero-title">wf-office 工作流示意</title>
-  <desc id="hero-desc">Word 与 PPT 双主线，先契约再制作；内容、图表、排版、渲染逐层验收</desc>
-  <defs>
-    <clipPath id="frame"><rect width="1200" height="460" rx="28"/></clipPath>
-    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#D8D0C1" opacity="0.42"/></pattern>
-  </defs>
-  <g clip-path="url(#frame)">
-    <rect width="1200" height="460" fill="#F6F2E9"/>
-    <rect width="1200" height="460" fill="url(#dots)"/>
-    <path d="M0 404 C 180 374, 340 430, 540 406 S 900 372, 1200 412 L1200 460 L0 460 Z" fill="#EEE7DA" opacity="0.72"/>
-
-    <rect x="62" y="56" width="236" height="32" rx="16" fill="#E7ECE5"/>
-    <circle cx="80" cy="72" r="4.5" fill="#2F5D50"/>
-    <text x="94" y="77" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="650" letter-spacing="1.5" fill="#2F5D50">WORKFLOW · 办公文档</text>
-
-    <text x="60" y="162" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="62" font-weight="760" letter-spacing="-1.6" fill="#2B2822">wf-office</text>
-    <text x="62" y="209" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="27" font-weight="520" fill="#47423B">Word 与 PPT 双主线，先契约再制作</text>
-    <text x="62" y="246" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="27" font-weight="520" fill="#47423B">内容、图表、排版、渲染逐层验收</text>
-    <text x="62" y="286" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#777064">已有文档默认输出副本</text>
-    <rect x="62" y="316" width="158" height="44" rx="12" fill="#FFFDF8" stroke="#DDD5C8"/><circle cx="80" cy="338" r="4" fill="#2F5D50"/><text x="92" y="343" font-size="14" font-weight="600" fill="#47423B">文档契约</text><rect x="232" y="316" width="158" height="44" rx="12" fill="#FFFDF8" stroke="#DDD5C8"/><circle cx="250" cy="338" r="4" fill="#2F5D50"/><text x="262" y="343" font-size="14" font-weight="600" fill="#47423B">渲染验收</text><rect x="402" y="316" width="158" height="44" rx="12" fill="#FFFDF8" stroke="#DDD5C8"/><circle cx="420" cy="338" r="4" fill="#2F5D50"/><text x="432" y="343" font-size="14" font-weight="600" fill="#47423B">不覆盖原稿</text>
-    <text x="62" y="416" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#8A8377">v0.0.1 · 2026-12-04 · 先计划 · 再执行 · 有证据才交付</text>
-
-    <rect x="666" y="38" width="490" height="384" rx="20" fill="#F1ECE2" stroke="#DAD2C5"/>
-    <rect x="667" y="39" width="488" height="53" rx="19" fill="#FFFDF8"/>
-    <rect x="667" y="74" width="488" height="18" fill="#FFFDF8"/>
-    <rect x="690" y="50" width="30" height="30" rx="9" fill="#2F5D50"/>
-    <path d="M699 58h12v14h-12z M702 61h6 M702 65h6 M702 69h4" stroke="#FFFDF8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-    <text x="732" y="71" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700" fill="#2B2822">wf-office</text>
-    <circle cx="1040" cy="65" r="3" fill="#2F5D50"/>
-    <text x="1050" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#777064">v0.0.1</text>
-
-    <rect x="690" y="104" width="442" height="32" rx="16" fill="#FFFDF8" stroke="#DAD2C5"/>
-    <text x="708" y="125" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#8A8377">当前阶段</text>
-    <text x="778" y="125" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#2F5D50">写契约</text>
-    <rect x="690" y="152" width="442" height="44" rx="10" fill="#FFFDF8" stroke="#DDD5C8"/><circle cx="714" cy="174" r="12" fill="#E7ECE5"/><text x="714" y="179" font-size="12" font-weight="700" text-anchor="middle" fill="#2F5D50">1</text><text x="738" y="179" font-size="15" font-weight="600" fill="#47423B">判断任务</text><text x="1116" y="179" font-size="12" text-anchor="end" fill="#8A8377">步骤</text><rect x="690" y="202" width="442" height="44" rx="10" fill="#FFFDF8" stroke="#DDD5C8"/><circle cx="714" cy="224" r="12" fill="#E7ECE5"/><text x="714" y="229" font-size="12" font-weight="700" text-anchor="middle" fill="#2F5D50">2</text><text x="738" y="229" font-size="15" font-weight="600" fill="#47423B">写契约</text><text x="1116" y="229" font-size="12" text-anchor="end" fill="#8A8377">步骤</text><rect x="690" y="252" width="442" height="44" rx="10" fill="#FFFDF8" stroke="#DDD5C8"/><circle cx="714" cy="274" r="12" fill="#E7ECE5"/><text x="714" y="279" font-size="12" font-weight="700" text-anchor="middle" fill="#2F5D50">3</text><text x="738" y="279" font-size="15" font-weight="600" fill="#47423B">样章样板</text><text x="1116" y="279" font-size="12" text-anchor="end" fill="#8A8377">步骤</text><rect x="690" y="302" width="442" height="44" rx="10" fill="#FFFDF8" stroke="#DDD5C8"/><circle cx="714" cy="324" r="12" fill="#E7ECE5"/><text x="714" y="329" font-size="12" font-weight="700" text-anchor="middle" fill="#2F5D50">4</text><text x="738" y="329" font-size="15" font-weight="600" fill="#47423B">分片制作</text><text x="1116" y="329" font-size="12" text-anchor="end" fill="#8A8377">步骤</text><rect x="690" y="352" width="442" height="44" rx="10" fill="#FBF3DD" stroke="#D9A441"/><circle cx="714" cy="374" r="12" fill="#F3E9C8"/><text x="714" y="379" font-size="12" font-weight="700" text-anchor="middle" fill="#8A4D0C">5</text><text x="738" y="379" font-size="15" font-weight="600" fill="#47423B">渲染验收</text><text x="1116" y="379" font-size="12" text-anchor="end" fill="#8A8377">交付</text>
-    <text x="690" y="410" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#8A8377">workflow · constrained · file-governed</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img" aria-labelledby="title desc">
+  <title id="title">wf-office</title>
+  <desc id="desc">从内容组织到图表、排版和渲染验收的办公文档流程。</desc>
+  <rect width="1200" height="430" rx="28" fill="#f7f3ec"/>
+  <text x="66" y="91" font-family="Segoe UI,Arial,sans-serif" font-size="28" fill="#9b6241">WF-OFFICE</text>
+  <text x="66" y="148" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="43" font-weight="700" fill="#342d29">办公文档，不只负责排版</text>
+  <text x="66" y="190" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="23" fill="#77685d">内容组织 → 图表 → 排版 → 渲染与校对</text>
+  <rect x="66" y="234" width="300" height="122" rx="10" fill="#fffdfa" stroke="#d6c6b5"/>
+  <path d="M90 261H274M90 285H330M90 309H247" stroke="#ae9a89" stroke-width="7"/>
+  <rect x="409" y="240" width="320" height="110" rx="10" fill="#fffdfa" stroke="#d6c6b5"/>
+  <path d="M439 319V274M479 319V260M519 319V290M559 319V252M599 319V279" stroke="#b97951" stroke-width="22"/>
+  <path d="M439 321H667" stroke="#b7a595" stroke-width="2"/>
+  <rect x="777" y="225" width="334" height="145" rx="10" fill="#fffdfa" stroke="#b97951" stroke-width="2"/>
+  <text x="803" y="261" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="22" fill="#493a31">交付前真实渲染</text>
+  <text x="803" y="299" font-family="Microsoft YaHei,Segoe UI,sans-serif" font-size="20" fill="#77685d">页面、目录、图表与副本</text>
+  <circle cx="1068" cy="336" r="17" fill="#658263"/>
+  <path d="M1059 336L1066 343L1079 328" fill="none" stroke="white" stroke-width="3"/>
 </svg>
