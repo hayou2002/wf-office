@@ -4,31 +4,31 @@
   "route": "办公文档、Word、DOCX、PPT、PPTX、幻灯片、演示文稿、课件、汇报演示、报告、纪要、方案、正式文件、讲义、培训材料、知识库文章、排版、校对、文档修订、图表、3:4 图文",
   "status": "active",
   "created": "2026-11-25",
-  "updated": "2026-12-04",
+  "updated": "2026-12-06",
   "system": [
     {
       "name": "LibreOffice",
       "purpose": "PPTX 逐页渲染与 HTML/PPTX 双端视觉核验",
+      "version": "24+",
+      "url": "https://www.libreoffice.org/download/",
       "install": "winget install --id TheDocumentFoundation.LibreOffice -e",
-      "check": "py -3 scripts/check_ppt_env.py --json"
+      "check": "Test-Path \"$env:ProgramFiles\\LibreOffice\\program\\soffice.exe\""
     },
     {
       "name": "Python PPT 依赖",
       "purpose": "Pillow、python-pptx、Playwright；图片处理、坐标量测、PPTX 编译与核验",
+      "version": "Pillow 13+, python-pptx 1.0+, Playwright 1.56+",
+      "url": "https://pypi.org/project/python-pptx/",
       "install": "py -3 -m pip install pillow python-pptx playwright",
-      "check": "py -3 scripts/check_ppt_env.py --json"
+      "check": "py -3 -c \"import PIL, pptx, playwright; print('ok')\""
     },
     {
       "name": "Playwright Chromium",
       "purpose": "HTML 幻灯片截图与浏览器核验",
+      "version": "1.56+",
+      "url": "https://playwright.dev/python/",
       "install": "py -3 -m playwright install chromium",
       "check": "py -3 -m playwright install --dry-run chromium"
-    },
-    {
-      "name": "Node.js 22+",
-      "purpose": "oil-slide 随附生图 CLI（可选）",
-      "install": "winget install OpenJS.NodeJS.LTS",
-      "check": "node -v"
     }
   ],
   "sources": [
@@ -36,10 +36,14 @@
       "name": "create-viz",
       "mode": "reference",
       "source": {
-        "kind": "local",
+        "kind": "github",
         "label": "本机目录",
         "root": "shared",
-        "rel": "create-viz"
+        "rel": "create-viz",
+        "repo": "anthropics/knowledge-work-plugins",
+        "subpath": "data/skills/create-viz",
+        "url": "https://github.com/anthropics/knowledge-work-plugins",
+        "version": "93a4bd1e3f6d"
       },
       "recorded": "2026-12-04",
       "uses": "阶段 3、5：选择图表类型，用 Python/HTML 生成可复现的办公图表",
@@ -52,10 +56,14 @@
       "name": "data-visualization",
       "mode": "reference",
       "source": {
-        "kind": "local",
+        "kind": "github",
         "label": "本机目录",
         "root": "shared",
-        "rel": "data-visualization"
+        "rel": "data-visualization",
+        "repo": "anthropics/knowledge-work-plugins",
+        "subpath": "data/skills/data-visualization",
+        "url": "https://github.com/anthropics/knowledge-work-plugins",
+        "version": "93a4bd1e3f6d"
       },
       "recorded": "2026-12-04",
       "uses": "阶段 3、6：图表选型、可访问性、颜色与准确性检查（create-viz 的支撑规则）",
@@ -79,10 +87,13 @@
       "name": "learning-material-design",
       "mode": "reference",
       "source": {
-        "kind": "local",
+        "kind": "github",
         "label": "本机目录",
         "root": "shared",
-        "rel": "learning-material-design"
+        "rel": "learning-material-design",
+        "repo": "hayou2002/learning-material-design",
+        "url": "https://github.com/hayou2002/learning-material-design",
+        "version": "1.1.0"
       },
       "recorded": "2026-12-04",
       "uses": "阶段 3-6：学习材料的内容精加工、练习反馈与教学性呈现要求；文件验收留在本流程",
@@ -101,10 +112,14 @@
       "name": "oil-slide",
       "mode": "reference",
       "source": {
-        "kind": "local",
+        "kind": "github",
         "label": "本机目录",
         "root": "shared",
-        "rel": "oil-slide"
+        "rel": "oil-slide",
+        "repo": "oil-oil/oil-slide",
+        "subpath": "oil-slide",
+        "url": "https://github.com/oil-oil/oil-slide",
+        "version": "0.10.0"
       },
       "recorded": "2026-12-04",
       "uses": "阶段 3-6：PPT 调研、大纲与画风方向、整套设计稿、可编辑 HTML 与原生 PPTX 交付",
@@ -166,10 +181,14 @@
       "name": "public-document-layout-master",
       "mode": "reference",
       "source": {
-        "kind": "local",
+        "kind": "github",
         "label": "本机目录",
         "root": "shared",
-        "rel": "public-document-layout-master"
+        "rel": "public-document-layout-master",
+        "repo": "SeaWork-Labs/public-document-layout-master",
+        "subpath": "skills/public-document-layout-master/payload",
+        "url": "https://github.com/SeaWork-Labs/public-document-layout-master",
+        "version": "1.0.0"
       },
       "recorded": "2026-12-04",
       "uses": "阶段 3、5：中文正式公文/政务材料的 DOCX 排版与结构质检；仅在正式公文场景使用",
@@ -210,7 +229,7 @@
       }
     }
   ],
-  "env_digest": "db4b9625d9b8997af2d1cde9b8115fb97586428579f76971c513391c240dbe11",
+  "env_digest": "354c7d0c371d31f0db112ca7009339991f39c16de29c4bb5556f65b9a325abb9",
   "scripts": [
     {
       "name": "note_check",
@@ -264,6 +283,16 @@
       "target": "siyuan",
       "last_verified": "2026-12-02",
       "contract": "legacy"
+    },
+    {
+      "name": "check_deps",
+      "purpose": "开工前检查技能路径、系统依赖和来源完整性；可随工作流分发",
+      "kind": "detector",
+      "lang": "python",
+      "entry": "scripts/check_deps.py",
+      "test": "",
+      "target": "",
+      "last_verified": "2026-12-06"
     }
   ],
   "history": [

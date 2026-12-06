@@ -2,30 +2,38 @@
 
 > 由 wf-maker 生成，请勿手改；要改就改 `sources.json` 后重跑 `wf.py env`。
 
-更新时间：2026-12-04
+更新时间：2026-12-06
+
+## 开工前自检
+
+第一次用，先跑一次全量探测；以后不用每次扫，真正用到时再按需补：
+
+- 首次使用：`py -3 scripts/check_deps.py --bootstrap`；缺的会提醒，确认后安装（要直接自动装加 `--yes`）。
+- 后续使用：不主动全量检查；某个步骤真正用到某依赖却发现没有时，跑 `py -3 scripts/check_deps.py --need 依赖名`。
+- 只有 wf-maker 时，把上面的 `check_deps.py` 换成 `wf.py deps <工作流>`。
+- 分享给其他人前跑一次 `deps --portable`，确保没有「来源缺失」。
 
 ## 技能依赖
 
-| 技能 | 版本 | 关系 | 来源 | 安装方式 |
-| --- | --- | --- | --- | --- |
-| create-viz | — | 引用 | 本机目录 | 随本机技能目录同步（无上游仓库） |
-| data-visualization | — | 引用 | 本机目录 | 随本机技能目录同步（无上游仓库） |
-| documents | — | 只写步骤 | 插件 documents | 安装插件 documents |
-| learning-material-design | 1.1.0 | 引用 | 本机目录 | 随本机技能目录同步（无上游仓库） |
-| oil-slide | 0.10.0 | 引用 | 本机目录 | 随本机技能目录同步（无上游仓库） |
-| oil-tone | — | 引用 | GitHub oil-oil/oil-tone › skills/oil-tone | npx skills add oil-oil/oil-tone --skill oil-tone |
-| pdf | — | 只写步骤 | 插件 pdf | 安装插件 pdf |
-| public-document-layout-master | — | 引用 | 本机目录 | 随本机技能目录同步（无上游仓库） |
-| vibehub | — | 引用 | GitHub oil-oil/vibe-hub-skill › skills/vibehub | npx skills add oil-oil/vibe-hub-skill --skill vibehub |
+| 技能 | 版本 | 关系 | 来源 | 安装方式 | 用途 |
+| --- | --- | --- | --- | --- | --- |
+| create-viz | 93a4bd1e3f6d | 引用 | GitHub anthropics/knowledge-work-plugins › data/skills/create-viz | npx --yes skills add anthropics/knowledge-work-plugins --skill create-viz | 阶段 3、5：选择图表类型，用 Python/HTML 生成可复现的办公图表 |
+| data-visualization | 93a4bd1e3f6d | 引用 | GitHub anthropics/knowledge-work-plugins › data/skills/data-visualization | npx --yes skills add anthropics/knowledge-work-plugins --skill data-visualization | 阶段 3、6：图表选型、可访问性、颜色与准确性检查（create-viz 的支撑规则） |
+| documents | — | 只写步骤 | 插件 documents | 安装插件 documents | 阶段 1-7：创建、编辑、批注、目录/页码、图片插入与 DOCX 渲染检查；随 App 提供 |
+| learning-material-design | 1.1.0 | 引用 | GitHub hayou2002/learning-material-design | npx --yes skills add hayou2002/learning-material-design | 阶段 3-6：学习材料的内容精加工、练习反馈与教学性呈现要求；文件验收留在本流程 |
+| oil-slide | 0.10.0 | 引用 | GitHub oil-oil/oil-slide › oil-slide | npx --yes skills add oil-oil/oil-slide --skill oil-slide | 阶段 3-6：PPT 调研、大纲与画风方向、整套设计稿、可编辑 HTML 与原生 PPTX 交付 |
+| oil-tone | — | 引用 | GitHub oil-oil/oil-tone › skills/oil-tone | npx --yes skills add oil-oil/oil-tone --skill oil-tone | 阶段 2-3、6：文档内容写作、改写、润色与读者可读性检查 |
+| pdf | — | 只写步骤 | 插件 pdf | 安装插件 pdf | 阶段 7：需要 PDF 交付或 PDF 版式检查时使用；随 App 提供 |
+| public-document-layout-master | 1.0.0 | 引用 | GitHub SeaWork-Labs/public-document-layout-master › skills/public-document-layout-master/payload | npx --yes skills add SeaWork-Labs/public-document-layout-master --skill public-document-layout-master | 阶段 3、5：中文正式公文/政务材料的 DOCX 排版与结构质检；仅在正式公文场景使用 |
+| vibehub | — | 引用 | GitHub oil-oil/vibe-hub-skill › skills/vibehub | npx --yes skills add oil-oil/vibe-hub-skill --skill vibehub | 阶段 1-2：把办公需求转成可验收的表达，并给必要术语一句人话；只采用解析器返回的链接 |
 
 ## 系统依赖
 
-| 依赖 | 用途 | 安装 / 检查 |
-| --- | --- | --- |
-| LibreOffice | PPTX 逐页渲染与 HTML/PPTX 双端视觉核验 | 安装：winget install --id TheDocumentFoundation.LibreOffice -e；检查：py -3 scripts/check_ppt_env.py --json |
-| Python PPT 依赖 | Pillow、python-pptx、Playwright；图片处理、坐标量测、PPTX 编译与核验 | 安装：py -3 -m pip install pillow python-pptx playwright；检查：py -3 scripts/check_ppt_env.py --json |
-| Playwright Chromium | HTML 幻灯片截图与浏览器核验 | 安装：py -3 -m playwright install chromium；检查：py -3 -m playwright install --dry-run chromium |
-| Node.js 22+ | oil-slide 随附生图 CLI（可选） | 安装：winget install OpenJS.NodeJS.LTS；检查：node -v |
+| 依赖 | 版本 | 用途 | 来源 | 安装 / 检查 |
+| --- | --- | --- | --- | --- |
+| LibreOffice | 24+ | PPTX 逐页渲染与 HTML/PPTX 双端视觉核验 | https://www.libreoffice.org/download/ | 安装：winget install --id TheDocumentFoundation.LibreOffice -e；检查：Test-Path "$env:ProgramFiles\LibreOffice\program\soffice.exe" |
+| Python PPT 依赖 | Pillow 13+, python-pptx 1.0+, Playwright 1.56+ | Pillow、python-pptx、Playwright；图片处理、坐标量测、PPTX 编译与核验 | https://pypi.org/project/python-pptx/ | 安装：py -3 -m pip install pillow python-pptx playwright；检查：py -3 -c "import PIL, pptx, playwright; print('ok')" |
+| Playwright Chromium | 1.56+ | HTML 幻灯片截图与浏览器核验 | https://playwright.dev/python/ | 安装：py -3 -m playwright install chromium；检查：py -3 -m playwright install --dry-run chromium |
 
 ## 自定义配置
 
@@ -41,7 +49,8 @@
 
 ## 恢复步骤
 
-1. 按上表逐项安装或确认技能已就位。
-2. 用 `wf.py check <工作流>` 核对每个技能的版本是否和登记时一致。
-3. 按「自定义配置」逐项确认；待配置的先问用户，不要替用户选。
-4. 凭据按「凭据与配置」一节自行准备，不要写进本目录。
+1. 先跑自检：`py -3 scripts/check_deps.py`（若存在）或 `wf.py deps <工作流>`。
+2. 缺的按上表安装；可自动补装的用 `wf.py deps <工作流> --fix`，逐项确认后执行。
+3. 用 `wf.py check <工作流>` 核对每个技能的版本是否和登记时一致。
+4. 按「自定义配置」逐项确认；待配置的先问用户，不要替用户选。
+5. 凭据按「凭据与配置」一节自行准备，不要写进本目录。

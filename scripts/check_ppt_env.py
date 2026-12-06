@@ -91,7 +91,7 @@ def build_report() -> dict:
         warnings.append("LibreOffice 未找到；PPTX 只能做结构核验，不能声称视觉核验通过。")
 
     return {
-        "ok": oil_slide is not None and all(deps.values()),
+        "ok": oil_slide is not None and all(deps.values()) and libreoffice is not None,
         "oil_slide": str(oil_slide) if oil_slide else None,
         "python": sys.version.split()[0],
         "python_deps": deps,
