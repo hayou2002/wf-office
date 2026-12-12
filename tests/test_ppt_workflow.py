@@ -46,7 +46,8 @@ class PptWorkflowContractTest(unittest.TestCase):
         self.assertEqual(entry["source"]["kind"], "github")
         self.assertEqual(entry["source"]["repo"], "oil-oil/oil-slide")
         self.assertEqual(entry["source"]["subpath"], "oil-slide")
-        self.assertEqual(len(entry["source"]["commit"]), 40)
+        revision = entry["source"].get("commit") or entry["source"].get("version")
+        self.assertTrue(revision, "oil-slide 需要登记提交号或上游版本")
         self.assertIn("PPT", sources["route"])
         self.assertTrue(any(item.get("name") == "LibreOffice" for item in sources["system"]))
 

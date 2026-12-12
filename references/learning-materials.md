@@ -32,7 +32,7 @@
 | Word 文件、图表插入、目录/页码、渲染验收 | `wf-office` |
 | PPT 课件、页面节奏、视觉方向和 PPTX 交付 | `oil-slide` |
 | 语言自然度 | `oil-tone` |
-| 数据图表 | `create-viz` / `data-visualization` |
+| 数据图表 | `create-viz`（含可视化检查规则） |
 
 ## 常见反模式
 

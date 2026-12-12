@@ -61,7 +61,7 @@ Word 的问题通常不在“不会加粗”，而在结构、来源、对象保
 | DOCX 创建、编辑、批注、目录、页码、图片、渲染 | `documents` |
 | 中文正式公文/政务材料排版与结构质检 | `public-document-layout-master` |
 | 文风、改写、可读性 | `oil-tone` |
-| 数据图表 | `create-viz`、`data-visualization`，或本工作流图表脚本 |
+| 数据图表 | `create-viz`（含可视化检查规则），或本工作流图表脚本 |
 | PDF 导出与版式检查 | `pdf` |
 | 在线 WPS/金山文档 | `kdocs`，仅在已确认平台和权限时启用 |
 
@@ -89,7 +89,20 @@ py -3 scripts/insert_chart.py --docx report.docx --image chart.png --output repo
 
 需要复杂统计图、交互图或出版级图形时，先用 `create-viz` 生成并检查；Word 只接收最终 PNG。不要把可编辑数据图硬截成低分辨率图片后声称可编辑；Excel 用 `spreadsheets` 原生图表，PPT 用 `oil-slide` 的 HTML/SVG 或 PPTX 原生形状。
 
-## 7. 最终检查
+## 7. 可选自动化工具
+
+只在任务确实需要时安装，不设为默认依赖：
+
+| 场景 | 工具 | 用途 | 验证 |
+| --- | --- | --- | --- |
+| 批量套模板、变量替换 | `docxtpl` / `python-docx` | 从数据表生成多份 DOCX，保留 Word 样式 | 先生成 1 份样本，打开渲染并核对字段 |
+| PDF 合并、拆分、页级检查 | `pypdf` | 批量处理页范围和元数据 | 回读页数、页序和文本，不只看文件生成成功 |
+| 文档解析、资料入库 | `markitdown` | 把 DOCX/PDF/HTML 转成可检索 Markdown | 检查标题、表格和图片引用是否保留 |
+| 扫描件 | OCR 工具（如 `ocrmypdf`） | 先识别再加可搜索文本层 | 抽样核对页码、错字和关键数字 |
+
+这些工具不能替代 `documents` 的渲染验收；没有安装就退回手工样本流程，并写明未验证。
+
+## 8. 最终检查
 
 - 文件能重新打开，标题、正文、表格和图片没有丢失。
 - 目录、页码、题注、交叉引用和表格表头在最终文件中可回读。

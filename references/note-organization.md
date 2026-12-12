@@ -15,7 +15,7 @@
 ## 2. 输入与输出
 
 - 输入：纯文本、Markdown、粘贴文章；来源标题、作者、日期、原文链接有就保留，没有不编。
-- 默认输出：`YYYY-MM-DD/<主题短名>/notes.md`，配图放同目录 `assets/`。
+- 默认输出：项目内 `work/notes/<主题短名>/notes.md`，配图放同目录 `assets/`；不建立根级日期目录。
 - 可选目标：思源文档、Kdocs 云文档、IMA 笔记；按“先本地、后远端”的顺序做，远端失败时本地稿仍然可用。
 - 需要用户提供的信息：整理到哪篇文档；没有就说默认只写本地。
 
@@ -82,8 +82,8 @@ py -3 <技能目录>/scripts/siyuan_note.py inspect --doc <文档ID>
 本地：
 
 ```text
-YYYY-MM-DD/<主题短名>/notes.md
-YYYY-MM-DD/<主题短名>/assets/*.svg
+work/notes/<主题短名>/notes.md
+work/notes/<主题短名>/assets/*.svg
 ```
 
 思源：

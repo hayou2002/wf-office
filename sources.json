@@ -1,10 +1,10 @@
 {
   "workflow": "wf-office",
   "title": "办公文档工作流",
-  "route": "办公文档、Word、DOCX、PPT、PPTX、幻灯片、演示文稿、课件、汇报演示、报告、纪要、方案、正式文件、讲义、培训材料、知识库文章、排版、校对、文档修订、图表、3:4 图文",
+  "route": "办公文档、Word、DOCX、Excel、XLSX、CSV、表格、数据统计、PDF、合并、拆分、OCR、扫描件、格式转换、PPT、PPTX、幻灯片、演示文稿、课件、汇报演示、报告、纪要、方案、正式文件、讲义、培训材料、知识库文章、排版、校对、文档修订、图表、3:4 图文",
   "status": "active",
   "created": "2026-11-25",
-  "updated": "2026-12-06",
+  "updated": "2026-12-12",
   "system": [
     {
       "name": "LibreOffice",
@@ -46,31 +46,12 @@
         "version": "93a4bd1e3f6d"
       },
       "recorded": "2026-12-04",
-      "uses": "阶段 3、5：选择图表类型，用 Python/HTML 生成可复现的办公图表",
+      "uses": "阶段 2、4：选择图表类型，用 Python/HTML 生成可复现的办公图表",
       "digest": "sha256:51dd954adfe17c32d2747972b2d146afad3defd8fbe9245b0fcba7c34f4817a9",
       "files": {
         "SKILL.md": "sha256:139125c8bad587722a4f5acba3a53e754776121ca987ccd7391ff9e4cff108f2"
-      }
-    },
-    {
-      "name": "data-visualization",
-      "mode": "reference",
-      "source": {
-        "kind": "github",
-        "label": "本机目录",
-        "root": "shared",
-        "rel": "data-visualization",
-        "repo": "anthropics/knowledge-work-plugins",
-        "subpath": "data/skills/data-visualization",
-        "url": "https://github.com/anthropics/knowledge-work-plugins",
-        "version": "93a4bd1e3f6d"
       },
-      "recorded": "2026-12-04",
-      "uses": "阶段 3、6：图表选型、可访问性、颜色与准确性检查（create-viz 的支撑规则）",
-      "digest": "sha256:46dd67f1d0e0200bb4f8a1f7eed91dfd98ee61df2ce032bb634935cd9170e238",
-      "files": {
-        "SKILL.md": "sha256:6745bf103619eaccfd35fbb7241b2016ab5deb9f181e8571996fa65c6860339a"
-      }
+      "optional": true
     },
     {
       "name": "documents",
@@ -81,7 +62,24 @@
         "label": "插件 documents"
       },
       "recorded": "2026-11-25",
-      "uses": "阶段 1-7：创建、编辑、批注、目录/页码、图片插入与 DOCX 渲染检查；随 App 提供"
+      "uses": "阶段 1-5：创建、编辑、批注、目录/页码、图片插入与 DOCX 渲染检查；随 App 提供"
+    },
+    {
+      "name": "kdocs",
+      "mode": "reference",
+      "source": {
+        "kind": "github",
+        "repo": "kdocs-app/kdocs-skill",
+        "subpath": "",
+        "url": "https://github.com/kdocs-app/kdocs-skill",
+        "root": "shared",
+        "rel": "kdocs",
+        "label": "GitHub",
+        "install": "npx --yes skills add kdocs-app/kdocs-skill",
+        "version": "2.9.0"
+      },
+      "recorded": "2026-12-12",
+      "uses": "阶段 1、4：在线协作或 OTL 读写；仅在已确认平台、权限和版本时启用"
     },
     {
       "name": "learning-material-design",
@@ -96,7 +94,7 @@
         "version": "1.1.0"
       },
       "recorded": "2026-12-04",
-      "uses": "阶段 3-6：学习材料的内容精加工、练习反馈与教学性呈现要求；文件验收留在本流程",
+      "uses": "阶段 2-4：学习材料的内容精加工、练习反馈与教学性呈现要求；文件验收留在本流程",
       "digest": "sha256:5e3a50f923a1c3cdc2a15c0c94b0c23bd9ad34a1223ba9684adf180963e5fc05",
       "files": {
         "assets/readme/hero.svg": "sha256:7a8ea946ed92411875a4d662f1bc1a4fd7860faf2bedfe4e7eba5ab894e10979",
@@ -107,6 +105,22 @@
         "references/layout-and-accessibility.md": "sha256:8e7e0aa3d3ecb3bba3c6d1be8874fda58f2b5e4b73d7c76b3ee37cb957e8e87f",
         "SKILL.md": "sha256:1a594efdec1ec02f2ca3c952ea9bb04eece3c71d330c82fb72720aa677014f78"
       }
+    },
+    {
+      "name": "oil-ppt",
+      "mode": "reference",
+      "source": {
+        "kind": "github",
+        "repo": "oil-oil/oil-ppt",
+        "subpath": "",
+        "url": "https://github.com/oil-oil/oil-ppt",
+        "root": "shared",
+        "rel": "oil-ppt",
+        "label": "GitHub",
+        "install": "npx --yes skills add oil-oil/oil-ppt --skill oil-ppt"
+      },
+      "recorded": "2026-12-12",
+      "uses": "阶段 4：已有逐页大纲、逐页状态管理、批量验收或离线放映时使用"
     },
     {
       "name": "oil-slide",
@@ -122,7 +136,7 @@
         "version": "0.10.0"
       },
       "recorded": "2026-12-04",
-      "uses": "阶段 3-6：PPT 调研、大纲与画风方向、整套设计稿、可编辑 HTML 与原生 PPTX 交付",
+      "uses": "阶段 2-4：PPT 调研、大纲与画风方向、整套设计稿、可编辑 HTML 与原生 PPTX 交付",
       "digest": "sha256:6790d56ebb3f1a339eef3cfc2d58ef9a4137715a3526437e39cfb548d54ccc02",
       "files": {
         "references/art-directions.md": "sha256:e70d966de5c75b768d85743c614b3b4d91b20fa48223e92656987a9f06093f82",
@@ -158,7 +172,7 @@
         "rel": "oil-tone"
       },
       "recorded": "2026-12-04",
-      "uses": "阶段 2-3、6：文档内容写作、改写、润色与读者可读性检查",
+      "uses": "阶段 1、4：文档内容写作、改写、润色与读者可读性检查",
       "digest": "sha256:ca2e32887a555776a9f6a950385a75d9bb8ccef9e4d5bc265c831a9d2e5dcb9b",
       "files": {
         "agents/openai.yaml": "sha256:bfa517852281b0de7d999938a99137fbd07d4517f558395919cdb8dc5d9e372b",
@@ -175,36 +189,45 @@
         "label": "插件 pdf"
       },
       "recorded": "2026-11-25",
-      "uses": "阶段 7：需要 PDF 交付或 PDF 版式检查时使用；随 App 提供"
+      "uses": "阶段 4-5：需要 PDF 交付或 PDF 版式检查时使用；随 App 提供"
+    },
+    {
+      "name": "presentations",
+      "mode": "inline",
+      "source": {
+        "kind": "plugin",
+        "provider": "presentations",
+        "label": "插件 presentations"
+      },
+      "recorded": "2026-12-12",
+      "uses": "阶段 4：复杂母版、模板绑定、Spaces 或 Google Slides 等明确目标的少量编辑；仅在已安装插件时使用"
     },
     {
       "name": "public-document-layout-master",
       "mode": "reference",
       "source": {
         "kind": "github",
-        "label": "本机目录",
-        "root": "shared",
-        "rel": "public-document-layout-master",
         "repo": "SeaWork-Labs/public-document-layout-master",
         "subpath": "skills/public-document-layout-master/payload",
         "url": "https://github.com/SeaWork-Labs/public-document-layout-master",
+        "root": "shared",
+        "rel": "public-document-layout-master",
+        "label": "GitHub",
         "version": "1.0.0"
       },
-      "recorded": "2026-12-04",
-      "uses": "阶段 3、5：中文正式公文/政务材料的 DOCX 排版与结构质检；仅在正式公文场景使用",
-      "digest": "sha256:e6917d274d45e3a0268ea439551d674e748fbc10e28a15c8ee98ef5439108bec",
-      "files": {
-        "_meta.json": "sha256:23c7adc5aa456ffc664bf4909db57cf0b9173d17671b951a5dc0e1f6498ec275",
-        "references/document-types.md": "sha256:b57c662fbec9ae077149401713eb358fbfd1b42ef15a91e664337e04a5e4ab82",
-        "references/fault-handbook.md": "sha256:ad4d692e2e80665d3e34bc415760793ef248e231b5d1699c66e4694113f638c6",
-        "references/layout-profiles.md": "sha256:e708911f9d11c3b34a900a7ae074e163fb42767efff0faa991e9c1c5c2604de5",
-        "references/quality-gate.md": "sha256:333399db97b0499ed856000f265fdd312d787604f1654b590d096c60e289d066",
-        "references/standard-baseline.md": "sha256:36c76342e477a316a8026d9ef50525eec4d499d7954af4bbb37ac3aa13b9aba5",
-        "scripts/doc_guard.py": "sha256:a31c1472f882974c7091e6b8d440367221b605e9614d263a38c37bcf1e692310",
-        "scripts/official_doc.py": "sha256:ac56f970115f41e9cd40632ba7f790e1c28bebd3c11d5c46479c0c460ba97760",
-        "SKILL.md": "sha256:3a6c53478135a165ae3efb0b8e80b7cdaa901d914926f8fb5cc29f8b203ccdbc",
-        "tests/smoke_test.py": "sha256:94f86fab6bac879e12eec4c0eb63d08bebbd7448209b3392f0dbf1292ce58367"
-      }
+      "recorded": "2026-12-12",
+      "uses": "阶段 2、4：中文正式公文/政务材料的 DOCX 排版与结构质检；仅在正式公文场景使用"
+    },
+    {
+      "name": "spreadsheets",
+      "mode": "inline",
+      "source": {
+        "kind": "plugin",
+        "provider": "spreadsheets",
+        "label": "插件 spreadsheets"
+      },
+      "recorded": "2026-12-12",
+      "uses": "阶段 2、4：Excel/CSV 表结构、公式、图表、数据清洗与重算回读；随 App 提供"
     },
     {
       "name": "vibehub",
@@ -219,7 +242,7 @@
         "rel": "vibehub"
       },
       "recorded": "2026-12-04",
-      "uses": "阶段 1-2：把办公需求转成可验收的表达，并给必要术语一句人话；只采用解析器返回的链接",
+      "uses": "阶段 1：把办公需求转成可验收的表达，并给必要术语一句人话；只采用解析器返回的链接",
       "digest": "sha256:6828b47e3ecd9a9e201f4605e489850840a723ce68215b22bc0b61c70ce711c5",
       "files": {
         "agents/openai.yaml": "sha256:18d92bcac85cc90093638a6835d79836e18dc398c605df17b8a3bd18d24350ad",
@@ -229,7 +252,7 @@
       }
     }
   ],
-  "env_digest": "354c7d0c371d31f0db112ca7009339991f39c16de29c4bb5556f65b9a325abb9",
+  "env_digest": "396ea682d52e42322c015809db53d4f5771c1a68f5860ac1fb616e793892a3f1",
   "scripts": [
     {
       "name": "note_check",
@@ -292,7 +315,7 @@
       "entry": "scripts/check_deps.py",
       "test": "",
       "target": "",
-      "last_verified": "2026-12-06"
+      "last_verified": "2026-12-12"
     }
   ],
   "history": [
@@ -320,6 +343,16 @@
       "date": "2026-12-04",
       "version": "0.0.1",
       "reason": "审阅盖章：2026-12-04 版本体系统一重置为 0.0.1；内容审阅沿用本轮结论"
+    },
+    {
+      "date": "2026-12-12",
+      "version": "0.0.2",
+      "reason": "收敛为五阶段；按需登记 presentations/oil-ppt/kdocs；移除重复 data-visualization；修正笔记路径与 PPT 测试；补 docxtpl/pypdf/markitdown 可选自动化"
+    },
+    {
+      "date": "2026-12-12",
+      "version": "0.0.3",
+      "reason": "补 Excel/CSV 与 PDF 日常操作：接入 spreadsheets，新增 office-tasks 索引、批量/转换/OCR 安全线与验收；更新 route 和 README"
     }
   ],
   "schema": 2,
